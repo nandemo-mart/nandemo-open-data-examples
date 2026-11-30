@@ -1,4 +1,12 @@
-# NANDEMO Open Data Examples
+# 2027年 日本の営業日カレンダー CSV
+
+日本の土日・祝日を基準に、発送予定日・業務締切・翌営業日の計算に使えます。営業日カレンダーCSVは2027年の365日分で、日付・曜日・営業日フラグ・祝日名を収録しています。
+
+- [営業日カレンダーの商品ページ](https://nandemo-collector.mp-hayashi0507.workers.dev/market/samples/jp-2027-business-calendar?via=github)
+- [営業日カレンダーCSVを取得](https://nandemo-collector.mp-hayashi0507.workers.dev/api/market/samples/jp-2027-business-calendar.csv?via=github)
+- [ブラウザで発送予定日を試算](https://nandemo-collector.mp-hayashi0507.workers.dev/market/examples/business-day?via=github)
+
+## Pythonの利用例
 
 日本の祝日CSVを使って、指定日の翌営業日を計算するPythonの利用例です。公開カタログからCSVを取得し、SHA-256を照合してから、土日と日本の祝日を除いた翌日を返します。サンプルの対象期間は2027年です。
 
