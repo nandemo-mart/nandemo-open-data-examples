@@ -12,6 +12,7 @@
 
 - [EC受注・物流向けの案内](https://nandemo-collector.mp-hayashi0507.workers.dev/market/workflows/ec-fulfillment?via=github)
 - [買い手AI向けの実行例とCSV検索（JSON）](https://nandemo-collector.mp-hayashi0507.workers.dev/market/workflows/ec-fulfillment.json?via=github)
+- [n8nで発送予定日を計算するテンプレート（取込用JSON）](https://nandemo-collector.mp-hayashi0507.workers.dev/market/workflows/ec-fulfillment/n8n.json)
 
 JSONの `action.url` に `action.example` を送ると試算できます。受注日が2027年2月10日で準備に1営業日かかる場合、発送予定日は2027年2月12日です。
 
@@ -38,6 +39,14 @@ python3 nandemo-next-business-day.py 2027-02-10
 - [機械読み取り用の接続仕様](https://nandemo-collector.mp-hayashi0507.workers.dev/market/agent.json)
 - [祝日サンプル](https://nandemo-collector.mp-hayashi0507.workers.dev/market/samples/japan-holidays-2027?via=github)
 
+## 気象・行政・観光の無料CSV
+
+| データ | 利用例 | 取得・仕様 |
+| --- | --- | --- |
+| 気象庁の予報地域コード | 地域コードから、予報情報を担当する気象官署を確認する。 | [CSV](https://nandemo-collector.mp-hayashi0507.workers.dev/api/market/samples/jma-forecast-areas.csv?via=github) · [列・出典・利用条件（JSON）](https://nandemo-collector.mp-hayashi0507.workers.dev/api/market/samples/jma-forecast-areas/preview?via=github) |
+| 都道府県オープンデータ入口一覧 | 団体コードから自治体の公式データ公開ページやカタログを探す。 | [CSV](https://nandemo-collector.mp-hayashi0507.workers.dev/api/market/samples/prefecture-open-data.csv?via=github) · [列・出典・利用条件（JSON）](https://nandemo-collector.mp-hayashi0507.workers.dev/api/market/samples/prefecture-open-data/preview?via=github) |
+| 全国の国立公園一覧 | 園名・番号から環境省の公式詳細ページを探す。 | [CSV](https://nandemo-collector.mp-hayashi0507.workers.dev/api/market/samples/national-parks.csv?via=github) · [列・出典・利用条件（JSON）](https://nandemo-collector.mp-hayashi0507.workers.dev/api/market/samples/national-parks/preview?via=github) |
+
 ## English
 
-Compute the next weekday excluding Japanese public holidays in the 2027 sample. The example downloads the CSV via the live catalog and checks the SHA-256 reported with the sample. See the catalog item for source and usage terms.
+Compute the next weekday excluding Japanese public holidays in the 2027 sample. The example downloads the CSV via the live catalog and checks the SHA-256 reported with the sample. See the catalog item for source and usage terms. The table above also links to Japan Meteorological Agency forecast-area codes, prefectural open-data portals, and a national park directory.
