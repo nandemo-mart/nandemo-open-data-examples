@@ -6,6 +6,15 @@
 - [営業日カレンダーCSVを取得](https://nandemo-collector.mp-hayashi0507.workers.dev/api/market/samples/jp-2027-business-calendar.csv?via=github)
 - [ブラウザで発送予定日を試算](https://nandemo-collector.mp-hayashi0507.workers.dev/market/examples/business-day?via=github)
 
+## EC受注から発送予定日を計算する
+
+受注日と出荷準備に必要な営業日数を入力すると、日本の土日・祝日を除いて発送予定日を計算します。
+
+- [EC受注・物流向けの案内](https://nandemo-collector.mp-hayashi0507.workers.dev/market/workflows/ec-fulfillment?via=github)
+- [買い手AI向けの実行例とCSV検索（JSON）](https://nandemo-collector.mp-hayashi0507.workers.dev/market/workflows/ec-fulfillment.json?via=github)
+
+JSONの `action.url` に `action.example` を送ると試算できます。受注日が2027年2月10日で準備に1営業日かかる場合、発送予定日は2027年2月12日です。
+
 ## Pythonの利用例
 
 日本の祝日CSVを使って、指定日の翌営業日を計算するPythonの利用例です。公開カタログからCSVを取得し、SHA-256を照合してから、土日と日本の祝日を除いた翌日を返します。サンプルの対象期間は2027年です。
