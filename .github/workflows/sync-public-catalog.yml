@@ -1,0 +1,39 @@
+name: Sync public NANDEMO catalog
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-public-catalog.yml'
+      - 'scripts/sync_catalog.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nandemo-public-catalog
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'nandemo-mart/nandemo-open-data-examples' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+      - name: Refresh public catalog links
+        run: |
+          python3 scripts/sync_catalog.py
+          if git diff --quiet -- README.md; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md
+          git commit -m 'Sync published NANDEMO products'
+          git push origin HEAD:main
